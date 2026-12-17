@@ -147,7 +147,7 @@
         <select id="app" name="app" required>
           <option value="AirHorizon">AirHorizon</option>
           <option value="Handstand Balance">Handstand Balance</option>
-          <option value="PriceFuse">PriceFuse</option>
+          <option value="CurrencyFuse" data-alias="pricefuse">CurrencyFuse</option>
           <option value="RepChime">RepChime</option>
           <option value="Other">Other</option>
         </select>
@@ -197,9 +197,10 @@
       var requested = new URLSearchParams(location.search).get("app");
       if (!requested) return;
       var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ""); };
+      var key = norm(requested);
       var options = form.app.options;
       for (var i = 0; i < options.length; i++) {
-        if (norm(options[i].value) === norm(requested)) {
+        if (norm(options[i].value) === key || options[i].dataset.alias === key) {
           form.app.selectedIndex = i;
           break;
         }
